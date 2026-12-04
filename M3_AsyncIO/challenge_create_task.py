@@ -29,8 +29,8 @@ async def func4():
         await asyncio.sleep(1)
         print(f"Count: {i}")
 
-async def func5():
-    print("func5")
+# async def func5():
+#     print("func5")
  
 async def main():
     # await func3()
@@ -39,9 +39,9 @@ async def main():
     # await asyncio.gather(func1(), func2())
     # asyncio.create_task(func4())
     await func4()
-    print(asyncio.all_tasks())
+    # print(asyncio.all_tasks())
     print("Running........")
-    await func5()
+    # await func5()
  
  
 if __name__ == "__main__":
