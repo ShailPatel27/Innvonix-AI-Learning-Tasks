@@ -64,7 +64,7 @@ def evaluate_language(state: UPSCState):
 @traceable(name="evaluate_analysis_fn", tags=["dimension:analysis"], metadata={"dimension": "analysis"})
 def evaluate_analysis(state: UPSCState):
     prompt = (
-        "Evaluate the depth of analysis of the following essay and provide feedback "
+        "Evaluate the depth of analysis of the following essay and provide feedback"
         "and assign a score out of 10.\n\n" + state["essay"]
     )
     out = structured_model.invoke(prompt)
