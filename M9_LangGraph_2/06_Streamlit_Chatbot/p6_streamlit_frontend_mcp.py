@@ -55,7 +55,7 @@ for thread_id in st.session_state["chat_threads"][::-1]:
         temp_messages = []
         for msg in messages:
             role = "user" if isinstance(msg, HumanMessage) else "assistant"
-            temp_messages.append({"role": role, "content": msg.content})
+            temp_messages.append({"role": role, "content": msg.text})
         st.session_state["message_history"] = temp_messages
 
 # ============================ Main UI ============================
@@ -126,7 +126,7 @@ if user_input:
 
                 # Stream ONLY assistant tokens
                 if isinstance(message_chunk, AIMessage):
-                    yield message_chunk.content
+                    yield message_chunk.text
 
         ai_message = st.write_stream(ai_only_stream())
 
